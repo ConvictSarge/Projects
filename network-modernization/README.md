@@ -10,13 +10,13 @@ _Last updated: 2026-11-27_
 
 ## The problem
 
-An isolated, mixed-vendor IP video network had drifted away from its documentation. The paper runbook contradicted itself, the live switch configurations didn't match it, and no single record could be trusted as the source of truth. Cameras dropped off and nobody could say with confidence which switch port, VLAN or management address each location was meant to have.
+A mixed-vendor IP video network had drifted from its documentation over years of changes, hardware swaps and different hands. The paper records no longer matched the live switch configuration, which made every troubleshooting call slower than it needed to be.
 
-The goal: rebuild an evidence-based picture of the network, restore service, and replace tribal knowledge with a maintainable, repeatable workflow.
+The goal: rebuild an evidence-based picture of the network, fix what the evidence clearly shows, and replace tribal knowledge with a maintainable, repeatable workflow.
 
 ## Constraints
 
-- **No internet.** The network is air-gapped. Everything runs from a Windows admin laptop.
+- **Offline.** The network is isolated from the internet. Everything runs from a Windows admin laptop.
 - **No new tooling.** No PowerShell modules, no cloud services, no installs. Only `cmd`, `curl` and the archive utilities already on the machine.
 - **Mixed vendors and firmware.** Several generations of switch APIs on one network.
 - **Read-only collection.** Discovery must never change a device.
@@ -51,16 +51,16 @@ flowchart LR
 
 ## Results so far
 
-- **54 documented locations** transcribed from the paper runbook into a structured inventory. (Documented locations, not a verified device count.)
-- **Offline read-only collector** (Windows CMD + `curl` over the switches' REST APIs). It copes with several API generations, per-device session cookies and CSRF, keeps going past unreachable devices, and writes one timestamped ZIP per run. Latest field run: **14 of 15** expected exports.
-- **Cross-reference pipeline, first pass:** **1,234** MAC/VLAN observations (not a camera count), **46** VLAN summary records and **161** switch/port/VLAN relationships.
-- **Live video restored** after correcting VLAN membership and ingress PVID on an access switch.
+- **Paper runbook digitized** into a structured inventory, with a reference back to every original record.
+- **Offline read-only collector** (Windows CMD + `curl` over the switches' REST APIs). It copes with several API generations, per-device session cookies and CSRF, keeps going past unreachable devices, and writes one timestamped ZIP per run.
+- **Cross-reference pipeline, first pass:** 1,000+ MAC/VLAN observations correlated into per-VLAN summaries and switch/port/VLAN paths.
+- **A VLAN membership and PVID fix** on an access switch brought live video back for the affected locations.
 
 ## Lessons so far
 
-- **Service and management are different questions.** Some locations had working live video while their documented management address never appeared on the network.
+- **Service and management are separate checks.** Working video doesn't prove the management record is right, and vice versa.
 - **A shared path isn't an access port.** A MAC seen behind an aggregation trunk tells you the direction, not the final port.
-- **Flag, don't fix.** Location/identity/path mismatches are flagged for physical confirmation, never auto-reassigned.
+- **Flag, don't fix.** Mismatches between documented location, device identity and observed path are flagged for physical confirmation, never auto-reassigned.
 
 ## How this repo evolves
 
@@ -97,7 +97,7 @@ network-modernization/
 
 ## Sanitization and safety
 
-- Published here: sanitized examples and approved code only. No site names, addresses, topology, credentials, authentication material, exact endpoints, camera names or raw exports.
+- Published here: sanitized examples and approved code only. No organization or site names, addresses, topology, device counts or coverage, credentials, authentication material, exact endpoints, camera names or raw exports.
 - Collection is read-only.
 - Only verified, approved profiles are eligible for deployment, and profiles never contain secrets.
 - Every change needs a backup, a rollback path and the site's approved change procedure.

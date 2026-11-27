@@ -26,12 +26,12 @@ Other labels: **Not tested** (designed, no test yet) · **Not started** (scope n
 
 | Phase | Item | Status | Notes |
 |---|---|---|---|
-| 01 Discovery | Digitize paper runbook | Done | 54 documented locations; not a verified device count |
+| 01 Discovery | Digitize paper runbook | Done | Documented locations are not a verified device count |
 | 01 Discovery | Conflict vs. missing-record separation | Done | No legacy document treated as authoritative |
-| 02 Reconciliation | Offline read-only collector | Done, field tested | 14/15 exports in latest run |
+| 02 Reconciliation | Offline read-only collector | Done, field tested | Logs and skips unreachable devices |
 | 02 Reconciliation | Multi-generation API / session / CSRF handling | Field tested | |
-| 02 Reconciliation | MAC/VLAN cross-reference pipeline | First pass | 1,234 observations, 46 VLANs, 161 switch/port/VLAN links |
-| 02 Reconciliation | Missing management records | In progress | Video works where the management address was never seen |
+| 02 Reconciliation | MAC/VLAN cross-reference pipeline | First pass | Endpoint, VLAN and switch-path outputs |
+| 02 Reconciliation | Service vs. management reconciliation | In progress | Working video and a correct management record are checked separately |
 | 02 Reconciliation | Relocated-hardware detection | Proposed (partial evidence) | Needs physical confirmation; transit paths cause false positives |
 | 03 Remediation | VLAN membership + PVID fix | Done | Live video restored; recording not verified |
 | 04 Standardization | Video-platform inventory join | Planned | Raw names/addresses stay internal |
