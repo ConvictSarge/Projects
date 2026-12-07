@@ -6,6 +6,7 @@ Everything is redacted: no IP addresses, hostnames, account IDs or credentials. 
 
 | Incident | Area | Lesson |
 |---|---|---|
+| [A job failed, and so did the alert that should have told me](2026-12-alert-shared-failure-domain.md) | Monitoring, alerting, recovery runbooks | An alert that shares a failure domain with the thing it watches is not an alert |
 | [A hosting container could reach every other network, bypassing the firewall and the switch](2026-11-vlan-hop-redteam.md) | Networking, VLANs, virtualization, red teaming | A hypervisor's default bridge behavior can be a bigger attack surface than the firewall, and won't show up in a firewall audit |
 | [Building camera network down: dead switch, bad fiber, a VLAN one hop short](2026-11-camera-network-vlan-trunk.md) | Networking, fiber, VLANs, documentation | A rerouted path needs the VLAN on every hop; the L3 core beats a stale spreadsheet |
 | [Network dropouts: a NIC hang and a leaking switch](2026-11-network-dropouts.md) | Networking, hardware, monitoring | One symptom had two unrelated causes; a second vantage point found both |
@@ -21,7 +22,7 @@ Every write-up has the same sections, so they can be skimmed:
 
 - **Summary**: two or three sentences
 - **Impact**: what was affected and for how long
-- **Timeline**: times in Eastern
+- **Timeline**: times in Eastern, or relative times where exact schedules are kept private
 - **Detection**: how it was noticed
 - **Root cause**
 - **Fix**
