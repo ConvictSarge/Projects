@@ -46,6 +46,7 @@ Write-ups of systems I have designed, built and run. Everything here is redacted
 | [Keeping test data out of real operational numbers](test-data-fencing/README.md) | Keeping test rows out of real operational counts and alerts, after a nightly figure turned out to be entirely test data. |
 | [Routing routine alerts through a classifier instead of straight to me](alert-classifier-routing/README.md) | Routing routine, non-urgent watchdog alerts through a classifier that turns them into one task and one decision item, leaving urgent paths untouched. |
 | [One input contract instead of five parsers](status-report-contract/README.md) | Replacing five different parsers with one canonical parser for the ID list that feeds a status-report consolidation step. |
+| [An order from the assistant can be created, but not opened, without me](order-confirmation-guard/README.md) | Verifying that a voice assistant can create a pending order but cannot open one, because opening needs an out-of-band confirmation only I can complete. |
 
 ## Environment
 
