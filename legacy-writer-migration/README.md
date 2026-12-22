@@ -14,10 +14,8 @@ Summaries were being written to the coordination log by more than one route. Som
 
 ```mermaid
 flowchart LR
-    A[Legacy automation] -- direct insert --> L[(Coordination log)]
-    B[Shared publish] --> R[Registered writer] --> L
-    A -->|migrated| B
-    style A stroke-dasharray: 4 4
+    A[Legacy automation] -. "direct insert (removed)" .-> L[(Coordination log)]
+    A -->|now| B[Shared publish] --> R[Registered writer] --> L
 ```
 
 ## How it was tested

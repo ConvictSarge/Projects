@@ -16,10 +16,14 @@ sequenceDiagram
     participant I as Alert intake
     participant C as Classifier
     participant Q as Work queue
+    participant M as Me
     W->>I: alert
-    I->>C: OPERATIONAL (non-urgent)
-    C->>Q: one task + one decision item
-    I-->>W: urgent/emergency: unchanged direct path
+    alt routine
+        I->>C: OPERATIONAL (non-urgent)
+        C->>Q: one task + one decision item
+    else urgent or emergency
+        I->>M: direct alert, path unchanged
+    end
 ```
 
 ## How it was tested
