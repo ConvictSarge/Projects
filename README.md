@@ -56,6 +56,7 @@ Write-ups of systems I have designed, built and run. Everything here is redacted
 | [A runbook gateway with an explicit authority switch](gated-runbook-gateway/README.md) | Recovery and patching runbooks behind a gateway with an authority switch, quorum, backup, scope and rate guards, and an append-only audit chain. |
 | [Catching tests that pass for the wrong reason](catching-false-passes/README.md) | A mocked path replaced by a real one, permission drills where a denial is the pass, and an evidence review rebuilt to fail closed: 39 of 39 assertions. |
 | [Backup and configuration hygiene](backup-config-hygiene/README.md) | Every workflow export parsed, stale task definitions cleaned, 354 duplicate copies archived, and missing records restored and hash-verified. |
+| [The Discord command center](discord-command-center/README.md) | Running automation from Discord: commands tied to an identity registry, one message and thread per request, approvals with buttons, and a hard rule that a chat reply can never approve money, contracts or production. |
 
 ## Environment
 
