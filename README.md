@@ -42,6 +42,7 @@ Write-ups of systems I have designed, built and run. Everything here is redacted
 | [A boot-order race that took down DNS, egress and alerts](boot-order-dns/README.md) | A post-reboot DNS race that silently killed egress and alerts, and the boot-order fix that restored the whole chain. |
 | [Recovering a whole lab in the right order](cold-start-runbook/README.md) | A cold-start runbook and an enforced startup order for a whole virtualization lab, so quorum and storage come up before the services that need them. |
 | [One writer, read-only replicas: keeping a knowledge base consistent](vault-sync-inventory/README.md) | One canonical writer and read-only replicas for a shared knowledge base, with the sync notes, infrastructure map and health check brought up to date. |
+| [When a hand-off fails, someone has to own it](failed-handoff-ownership/README.md) | Bounded retries, a dispatcher step and escalation for work hand-offs that used to fail silently, plus an acknowledgement deadline for returns. |
 
 ## Environment
 
