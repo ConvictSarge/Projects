@@ -24,6 +24,14 @@ Alerts were sent by dozens of separate automation workflows, and each one held t
 }
 ```
 
+```mermaid
+flowchart LR
+    S[Senders] --> P[Reverse proxy]
+    P -->|allowlisted| E[Alert endpoint]
+    P -.->|not allowlisted| X[403 refused]
+    S -. "direct post (removed)" .-> E
+```
+
 ## How it was tested
 
 - The cutover ran in three phases and was completed in a maintenance window.

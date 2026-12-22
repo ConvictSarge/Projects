@@ -13,6 +13,20 @@ My automation host ran production workflows only. Testing a change meant either 
 - An **inactive TEST workflow** with no schedule, so nothing runs by itself.
 - The runner's environment made **config-driven**, with the production default unchanged - one switch chooses prod or TEST, nothing else.
 
+```mermaid
+flowchart TB
+    CFG[One config switch] --> PR
+    CFG --> TW
+    subgraph Prod
+        PR[Production workflow] --> PS[(Production store)]
+        PR --> PA[Production alert channel]
+    end
+    subgraph Test
+        TW[Inactive TEST workflow] --> TS[(TEST store)]
+        TW --> TA[TEST log]
+    end
+```
+
 ## How it was tested
 
 - Sent a probe through the TEST gate: it reached the TEST log (outbox count 15), not production.

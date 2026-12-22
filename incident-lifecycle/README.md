@@ -24,6 +24,15 @@ IF EXISTS (
 END IF;
 ```
 
+```mermaid
+flowchart TD
+    F[A check fails] --> Q{Same problem already open?}
+    Q -->|yes| D[Duplicate dropped]
+    Q -->|no| O[One open row]
+    O -->|check clears| R[Closes itself: SSL and backup checks]
+    O -->|still open at 72h| N[Daily triage sends me one combined note]
+```
+
 ## How it was tested
 
 - Dedupe in a rolled-back transaction: 3 identical rows in -> 1 row kept.

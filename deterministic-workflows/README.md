@@ -18,6 +18,19 @@ const tip = tips[dayOfYear % tips.length];
 return [{ json: { ...item, tip } }];
 ```
 
+```mermaid
+flowchart TD
+    W[30 workflows with an AI credential] --> C{How do they call the model?}
+    C -->|11| N[Native AI node]
+    C -->|19| H[Raw HTTP call]
+    N --> D{Needs judgement?}
+    H --> D
+    D -->|yes| K[Keep the model call]
+    D -->|no| R[Replace with code, one at a time]
+    R --> T[Test with no model call]
+    T --> L[Live: 2 so far]
+```
+
 ## How it was tested
 
 - TEST executions of both changed workflows with **no model call**, and no sends or writes (recorded execution IDs).

@@ -17,6 +17,15 @@ A small MCP server with thirteen tools in two groups.
 
 There is no shell, terminal, delete, move, session-creation, model-switching or configuration tool. Unknown tools and methods are rejected.
 
+```mermaid
+flowchart LR
+    A[Chat assistant] -. "not yet proven" .-> T[Provider tunnel]
+    T -->|SSH forward| B[Bridge]
+    B -->|listed sessions only| S[Coding session]
+    B -->|vault folder only| V[Notes vault]
+    B -.->|shell, delete, new session| X[Refused]
+```
+
 ## Controls
 
 - **Designation.** A directive can only go to sessions on an explicit list.

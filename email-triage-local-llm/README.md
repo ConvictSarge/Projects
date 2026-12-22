@@ -11,6 +11,30 @@ Six business inboxes are triaged by small language models running locally (Ollam
 5. A second model drafts a reply, and a third model proofreads it.
 6. The draft is saved in the mailbox for review, and everything is logged to PostgreSQL.
 
+```mermaid
+sequenceDiagram
+    participant M as Mailbox
+    participant P as Pipeline
+    participant L as Local models
+    participant D as Database
+    M->>P: new mail (IMAP)
+    P->>P: skip if already logged
+    P->>L: classify + urgency
+    L-->>P: category
+    alt spam
+        P->>M: move to spam
+    else needs a reply
+        P->>L: draft reply
+        L-->>P: draft
+        P->>L: proofread
+        L-->>P: checked draft
+        P->>M: save draft for my review
+    else no reply needed
+        P->>P: log only
+    end
+    P->>D: log everything
+```
+
 ## Reliability work
 
 - **Retry queue.** Any failure in classify, draft, proofread or save goes to a queue table. A sweep every 10 minutes retries up to 3 times, then marks the message "gave up" and sends one combined alert.
