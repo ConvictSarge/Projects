@@ -11,6 +11,19 @@ A household assistant that answers by voice (Home Assistant Assist) and by chat 
 - **Proactive messages:** a "time to head out" reminder before events that have a location, a weekly summary of free time blocks, and a morning brief. Quiet hours apply, except for real outage alerts.
 - **Model routing:** short requests go to a small, fast model, and planning or long requests go to a larger one.
 
+```mermaid
+flowchart LR
+    VO[Voice: Assist] --> AG[n8n AI agent]
+    CH[Chat: DM bot] --> AG
+    AG -->|short request| SM[Small model]
+    AG -->|planning or long| LM[Larger model]
+    AG --> T[Tool service]
+    T --> CAL[Calendar and tasks]
+    T --> NO[Notes search, read-only]
+    T --> HS[Home state]
+    T --> LG[Service logs, masked]
+```
+
 ## Access control
 
 - Only my user gets the full assistant. Everyone else in the house gets a limited household mode.

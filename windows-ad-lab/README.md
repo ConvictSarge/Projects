@@ -26,6 +26,15 @@ OU=Lab
 | GPO `Staff - Screen Lock` (linked to Workstations) | lock idle sessions after 15 minutes |
 | GPO `Workstations - Hardening` (linked to Workstations) | NTLMv2 only, no LM hashes, SMB client signing required |
 
+```mermaid
+flowchart TD
+    A[Answer file and ISO] --> B[Unattended install]
+    B --> C[Guest agent, then PowerShell from host]
+    C --> D[Promote to domain controller]
+    D --> E[Idempotent directory build]
+    E --> F[Onboarding, offboarding, hygiene]
+```
+
 ## User lifecycle scripts
 
 | Script | What it does |

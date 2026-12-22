@@ -19,6 +19,17 @@ The provider's API reports a balance and a current spend rate, not "spend this m
 4. **On pace to go over:** after the third day of the month, alert if spend so far, projected to the end of the month, is over budget.
 5. **Runaway:** alert (urgent) if the last two hourly readings both show more than $0.50 an hour, with the daily cost at that rate, because that usually means something was left running.
 
+```mermaid
+flowchart TD
+    H[Hourly reading] --> T[(Balance table)]
+    T --> S[Spend = sum of drops, refills ignored]
+    S --> C{Over, on pace, or runaway?}
+    C -->|yes| K[Dedupe key]
+    K --> L[(Alert log)]
+    L -->|new key only| P[One phone push]
+    P -.->|push fails| D[Discord]
+```
+
 ## Design decisions
 
 - **Alert once per problem, not once per check.** Each alert has a de-duplication key (for example "over budget, this month" or "runaway, today") and goes into an alert log table with `INSERT ... ON CONFLICT DO NOTHING`. Only a row that was actually inserted sends a push. An hourly check never becomes an hourly nag.

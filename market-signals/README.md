@@ -23,6 +23,15 @@ n8n (4 schedules) --HTTP + API key--> scanner service (Python, systemd)
 
 The house pattern for this lab: n8n never shells out. It calls small HTTP services that each need their own key, so the scheduler and the logic can be changed separately.
 
+```mermaid
+flowchart LR
+    N[n8n: 4 schedules] -->|HTTP + API key| S[Scanner service]
+    S --> API[Public market and news APIs]
+    S --> D[Discord bot: one channel per asset]
+    S --> W[Event webhook] --> N2[n8n] --> T[(Data table)]
+    S -->|paper account only| B[Broker]
+```
+
 ## Design decisions
 
 - **Rules over opinions.** I was asked for "the best coins and entry points". That is personal financial advice, so I built descriptive tools instead: a ranking with a robustness test (the watchlist had to stay stable across 300 different weightings of the scoring factors), drawdown analogs, and sizing presets. The output says what the rules see, not what to do.

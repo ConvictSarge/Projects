@@ -16,6 +16,17 @@ browser (wall display)
 - **Each feed is a workflow** that queries PostgreSQL, n8n's own API and data tables, and a few small local services, then returns JSON.
 - **The look:** the business is drawn as a brain. Each "lobe" is a group of workflows owned by one manager, coloured by health; recent runs show as impulses; approvals waiting on me pulse in the brainstem. Workflows with no owner land in an "unassigned" lobe, which is a to-do list in itself.
 
+```mermaid
+flowchart LR
+    B[Browser: wall display] -->|GET page| P[n8n webhook: HTML]
+    B -->|poll main feed| F1[Health, runs, approvals]
+    B -->|poll extras every 60s| F2[Money, usage, calendar, outreach]
+    B -->|replay| F3[Last 24h snapshots]
+    F1 --> DB[(PostgreSQL, n8n API, data tables)]
+    F2 --> DB
+    F3 --> DB
+```
+
 ## Panels
 
 - **Workflow health** by owner, from n8n's execution data.
