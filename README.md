@@ -35,6 +35,7 @@ Write-ups of systems I have designed, built and run. Everything here is redacted
 | [Making two hosts enforce the same agent permissions](agent-permission-parity/README.md) | Permission drift between two machines measured with a fixed case runner, then closed with stricter-or-equal policy and a rollback on each host: 61 of 70 to 70 of 70. |
 | [Taking alert credentials out of every sender](alert-route-hardening/README.md) | Consolidating dozens of copies of an alert credential into one reverse-proxy front door with an allowlist, repointing 39 active senders in a staged cutover. |
 | [Fixing a knowledge-base access gate that pointed at dead paths](vault-access-governance/README.md) | After a reorganization, 9 of 11 access-control patterns pointed at paths that no longer existed. Repairing them restored reads and decision-log writes that had failed silently. |
+| [Replacing model calls with plain code where a model adds nothing](deterministic-workflows/README.md) | Classifying all 30 AI-credential workflows, then replacing model calls with deterministic code steps for jobs that have one correct answer: same output, no model call. |
 
 ## Environment
 
