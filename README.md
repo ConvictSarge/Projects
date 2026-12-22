@@ -49,6 +49,13 @@ Write-ups of systems I have designed, built and run. Everything here is redacted
 | [An order from the assistant can be created, but not opened, without me](order-confirmation-guard/README.md) | Verifying that a voice assistant can create a pending order but cannot open one, because opening needs an out-of-band confirmation only I can complete. |
 | [Closing the last writer that bypassed the shared publish path](legacy-writer-migration/README.md) | An estate-wide inventory that found the last workflow writing directly to a coordination log, then routed it through the shared publish path. |
 | [Replacing a shared vault-read service with a scoped, authenticated gateway](vault-read-gateway/README.md) | Replacing a shared vault-read service with one authenticated, scoped gateway for an assistant: read-only paths plus write access to its own inbox only. |
+| [Alerting that still works when the automation host is down](host-independent-alerting/README.md) | An external dead-man heartbeat and an emergency alert path that do not run through the automation host, so an outage of the host is still reported. |
+| [Keeping an automation host from fighting itself](automation-host-hygiene/README.md) | A poller bounded to one run at a time, a 1 GB cap on temp space, a test instance retired with its data kept, and legacy schedules switched off. |
+| [Locking down privileged database writes and the ledger](database-write-lockdown/README.md) | Revoking PUBLIC execute on privileged PostgreSQL functions and making a ledger immutable, with a row hash that makes any rewrite visible. |
+| [Making an outage detector tell the truth](truthful-outage-detection/README.md) | A watchdog that blamed the wrong cause, fixed to report what it actually measured, plus a pause-and-restore package proven in an isolated test instance. |
+| [A runbook gateway with an explicit authority switch](gated-runbook-gateway/README.md) | Recovery and patching runbooks behind a gateway with an authority switch, quorum, backup, scope and rate guards, and an append-only audit chain. |
+| [Catching tests that pass for the wrong reason](catching-false-passes/README.md) | A mocked path replaced by a real one, permission drills where a denial is the pass, and an evidence review rebuilt to fail closed: 39 of 39 assertions. |
+| [Backup and configuration hygiene](backup-config-hygiene/README.md) | Every workflow export parsed, stale task definitions cleaned, 354 duplicate copies archived, and missing records restored and hash-verified. |
 
 ## Environment
 

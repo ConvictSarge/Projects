@@ -40,6 +40,7 @@ sequenceDiagram
 - **Retry queue.** Any failure in classify, draft, proofread or save goes to a queue table. A sweep every 10 minutes retries up to 3 times, then marks the message "gave up" and sends one combined alert.
 - **Watchdog.** Every 15 minutes it compares unread mail against the log. If a message older than 10 minutes was missed, it logs a stub row, restarts that mailbox's trigger, and alerts.
 - **Proofreader guardrails.** A rewrite is used only if it keeps the greeting and sign-off, keeps at least 80% of the length, and adds no new URLs, prices or phone numbers. Otherwise the original draft is kept.
+- **HTML-only mail.** When a message arrives with no plain-text part, the intake converts its HTML part to text instead of storing an empty body, and the forwarders send the HTML part as well.
 
 ## The bug that taught me the most
 
