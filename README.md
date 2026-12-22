@@ -45,6 +45,7 @@ Write-ups of systems I have designed, built and run. Everything here is redacted
 | [When a hand-off fails, someone has to own it](failed-handoff-ownership/README.md) | Bounded retries, a dispatcher step and escalation for work hand-offs that used to fail silently, plus an acknowledgement deadline for returns. |
 | [Keeping test data out of real operational numbers](test-data-fencing/README.md) | Keeping test rows out of real operational counts and alerts, after a nightly figure turned out to be entirely test data. |
 | [Routing routine alerts through a classifier instead of straight to me](alert-classifier-routing/README.md) | Routing routine, non-urgent watchdog alerts through a classifier that turns them into one task and one decision item, leaving urgent paths untouched. |
+| [One input contract instead of five parsers](status-report-contract/README.md) | Replacing five different parsers with one canonical parser for the ID list that feeds a status-report consolidation step. |
 
 ## Environment
 
