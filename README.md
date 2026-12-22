@@ -41,6 +41,7 @@ Write-ups of systems I have designed, built and run. Everything here is redacted
 | [Proving a credential backup actually restores](n8n-key-recovery/README.md) | A restore-decrypt drill in an isolated, network-less container: restore a backup, match the key by hash, and confirm every stored credential still decrypts. |
 | [A boot-order race that took down DNS, egress and alerts](boot-order-dns/README.md) | A post-reboot DNS race that silently killed egress and alerts, and the boot-order fix that restored the whole chain. |
 | [Recovering a whole lab in the right order](cold-start-runbook/README.md) | A cold-start runbook and an enforced startup order for a whole virtualization lab, so quorum and storage come up before the services that need them. |
+| [One writer, read-only replicas: keeping a knowledge base consistent](vault-sync-inventory/README.md) | One canonical writer and read-only replicas for a shared knowledge base, with the sync notes, infrastructure map and health check brought up to date. |
 
 ## Environment
 
