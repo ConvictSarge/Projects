@@ -14,6 +14,18 @@ n8n schedule (7:27)
        if the upload fails -> send the text only
 ```
 
+```mermaid
+flowchart TD
+    S[n8n schedule 7:27] --> A[Ask assistant: brief]
+    S --> B[Ask manager: business line]
+    S --> C[Collect 24h alert titles]
+    A --> TTS[Text-to-speech, two voices]
+    B --> TTS
+    C --> TTS
+    TTS --> DM[One Discord DM: two clips + text]
+    DM -.->|upload fails| TXT[Text only]
+```
+
 ## Design decisions
 
 - **Local speech, no cloud TTS.** Home Assistant runs Piper, a small offline text-to-speech engine. n8n asks Home Assistant for an audio URL, downloads the clip and attaches it. Nothing about my day goes to a speech API.

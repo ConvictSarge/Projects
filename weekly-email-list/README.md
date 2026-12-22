@@ -19,6 +19,18 @@ People who unsubscribe or bounce stay in the table as a suppression list. Only a
 2. Monday morning: if there are notes, an LLM drafts the email from those notes only. I get one chat message with a link to a preview page and an Approve button.
 3. Tuesday to Friday: once approved, the issue goes out. No notes means no email that week. An unapproved draft is skipped the next Monday, and its notes carry over.
 
+```mermaid
+flowchart TD
+    N[Notes during the week] --> Q{Any notes on Monday?}
+    Q -->|no| NO[No email this week]
+    Q -->|yes| D[LLM drafts from notes only]
+    D --> P[Preview + Approve button]
+    P -->|approved| S[Send Tue-Fri]
+    P -->|not approved| K[Skip; notes carry over]
+    S --> C[Claim each recipient]
+    C --> M[Send once per issue]
+```
+
 ## Design choices
 
 - **The database holds the rules.** All logic lives in PostgreSQL functions (`SECURITY DEFINER`). The automation's database role can only execute those functions and add notes. It can't read or change the subscriber table directly, so a broken or compromised workflow can't dump or rewrite the list.

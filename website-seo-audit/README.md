@@ -26,6 +26,18 @@ The demo sites are generated, so hand-editing 31 HTML files would be undone by t
 - **Self-checking:** it fails on descriptions outside 120-160 characters, titles over 60 (measured with entities decoded), anything other than one `<h1>`, and duplicate descriptions.
 - **Facts only:** structured data is built from what is on the page, never from assumptions.
 
+```mermaid
+flowchart TD
+    A[Audit: 88/100] --> V{Finding real in source and live?}
+    V -->|no| X[Set aside]
+    V -->|yes| G[Write rules into the generator]
+    G --> R[Regenerate pages]
+    R --> C{Self-check passes?}
+    C -->|no| G
+    C -->|yes| D[Deploy with dated backup]
+    D --> O[Outside tools: PageSpeed, schema, re-audit]
+```
+
 ## The mistake
 
 To stop a possible flicker from the deferred script, I added a one-line inline `<script>`. The site's Content-Security-Policy (`script-src 'self'`, no `unsafe-inline`) blocked it, so every page logged a console error for about a minute, and the line did nothing anyway because the external script already sets the same class. I removed it rather than loosening the CSP. Lesson: on a site with a strict CSP, check the headers before adding any inline script, and read the browser console after every deploy.

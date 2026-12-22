@@ -11,6 +11,18 @@ The operations back end for my IT consulting business: lead intake, contracts, i
 - **Client portal access:** a desired-state SQL view decides who should have portal access, and a sync job makes the access group match it.
 - **Appointment reminders:** reminders and rebooking links, with quiet hours and stop rules.
 
+```mermaid
+flowchart LR
+    L[Lead intake] --> C[Contract from the order]
+    C --> E[E-signature]
+    E -->|signed webhook| B{Over the set amount?}
+    B -->|yes| H[50% up front, 50% on approval]
+    B -->|no| F[Billed in full]
+    H --> O[Overdue: every collection step needs my tap]
+    F --> O
+    V[(Desired-state view)] --> S[Sync job] --> G[Portal access group]
+```
+
 ## Design choices
 
 - **Webhook first.** Every flow can be triggered and tested on its own.

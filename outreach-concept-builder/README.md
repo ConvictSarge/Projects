@@ -21,6 +21,20 @@ lead row (name, website, phone, city, state)
 
 The service sits behind an n8n workflow that posts the lead row and gets back the image path. The sender attaches the file at send time, so rebuilding an image in place updates every queued email without touching the queue.
 
+```mermaid
+flowchart TD
+    L[Lead row] --> F[Fetch home page]
+    F --> C{Parked, bot wall, or too little text?}
+    C -->|yes| NU[Neutral copy]
+    C -->|no| E[Extract text, nav, logo, colours]
+    E --> LLM[Local LLM drafts copy]
+    LLM --> G[Grounding check: unsupported phrases dropped]
+    G --> P[Brand palette, contrast-checked]
+    P --> R[Render page, screenshots]
+    NU --> R
+    R --> S[Watermarked showcase image for the email]
+```
+
 ## Things that made it honest
 
 - **Parked domains.** A parked domain returned a tiny JavaScript redirect and the old version treated it as a real site with no text, so the LLM invented a business (a horse stable became a restaurant). Now: parked pages are detected (JS redirect to a lander, meta refresh, parking phrases, redirect to a parking network carrying the original domain), and a site counts as "read" only with at least 200 characters of visible text. Unread sites get neutral copy that describes what the new site would show instead of guessing.

@@ -14,6 +14,20 @@ Gumroad ping
   -> record it (sale or refund) -> tell me on Discord -> add the buyer to the newsletter only if they opted in
 ```
 
+```mermaid
+flowchart TD
+    G[Gumroad ping] --> H[Read raw body]
+    H --> S{HMAC matches?}
+    S -->|no| X[Rejected]
+    S -->|yes| D{Seen before?}
+    D -->|yes| Z[Stop; test ping gets one line]
+    D -->|no| C[Claim event id]
+    C --> A[Read sale back from API]
+    A --> R[Record sale or refund]
+    R --> N[Notify Discord]
+    R --> NL[Add to newsletter if opted in]
+```
+
 ## Design decisions
 
 - **Verify the raw body, not the parsed one.** A signature is computed over exact bytes. If the workflow parsed the form data first and re-serialized it, field order or encoding could change and good pings would fail, or a check could be written loosely enough to pass bad ones. The first node keeps the raw body; the HMAC is computed on that; parsing happens after the check.
