@@ -32,6 +32,7 @@ Write-ups of systems I have designed, built and run. Everything here is redacted
 | [A team of scoped AI agents in n8n, isolated at the database](scoped-ai-agent-team/README.md) | Ten n8n AI agents for a small business back office, limited by per-agent database roles, safe views, who-may-ask-whom and verified orders, with the tests I ran. |
 | [ro-ssh: a read-only SSH wrapper](ro-ssh/README.md) | A wrapper that lets automation inspect a remote host through an allowlist of read-only commands, with output filtering and redaction, instead of handing it a shell. |
 | [An isolated test environment inside a production automation host](isolated-test-environment/README.md) | How I gave an automation host a separate test store, config and destination so a workflow could run end to end without touching production state. |
+| [Making two hosts enforce the same agent permissions](agent-permission-parity/README.md) | Permission drift between two machines measured with a fixed case runner, then closed with stricter-or-equal policy and a rollback on each host: 61 of 70 to 70 of 70. |
 
 ## Environment
 
