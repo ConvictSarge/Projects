@@ -37,6 +37,17 @@ The dashboards folder on the server also holds three community dashboards downlo
 - **Raw syslog, not parsed.** This switch puts the wrong year in its timestamps. Vector keeps the raw line and Loki uses the receive time. Grafana Alloy was tried first and silently dropped these lines.
 - **A second vantage point.** This stack runs on one node, so it is blind when that node is down. Uptime Kuma on the other node pings the router and the internet every 30 seconds and pushes alerts to my phone. See the [network dropouts write-up](../incidents/2026-11-network-dropouts.md) for why that mattered.
 
+```mermaid
+flowchart LR
+    SRC[Hosts, Proxmox, services, switch] --> EXP[Exporters]
+    EXP --> PROM[Prometheus]
+    SW[PoE switch] -->|raw syslog| VEC[Vector]
+    VEC --> LOKI[Loki]
+    PROM --> GRAF[Grafana]
+    LOKI --> GRAF
+    K[Uptime Kuma on the other node] -->|pings router and internet| PH[Phone alerts]
+```
+
 ## Switch health dashboard
 
 `grafana/dashboards/switch-health.json` was built during the network dropout investigation. It shows:

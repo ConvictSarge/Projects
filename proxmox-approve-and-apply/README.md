@@ -16,6 +16,20 @@ Report-only workflows are safe because they can't do anything. Once a workflow c
 5. **Make the change reversible or atomic.** Rightsizing takes a snapshot and polls the task until it finishes; no finished snapshot, no change. Hygiene sends Proxmox's config digest with the update, so if anyone edited the guest in the meantime Proxmox refuses the write instead of overwriting it.
 6. **Read it back.** After every write the workflow reads the config (or the `/pending` list, for changes that only apply after a reboot) and reports applied, after reboot, skipped or failed, with the old values so any change can be undone by hand.
 
+```mermaid
+flowchart TD
+    F[Find a problem] --> H[(Run history)]
+    H -->|seen N runs| O[Offer a change]
+    O --> L[Signed form link]
+    L -->|no answer| N[No change]
+    L -->|answer| W{Only items from the report?}
+    W -->|no| J[Rejected]
+    W -->|yes| R{Re-check the guest: still valid?}
+    R -->|no| SK[Skipped]
+    R -->|yes| C[Change: snapshot or config digest]
+    C --> B[Read back and report]
+```
+
 ## Things that went wrong, and what I changed
 
 - **The template portal broke my workflow without an error.** After submission, the portal's automatic review renamed all 42 nodes for readability but did not update the JavaScript that refers to other nodes by name. My report code wraps those reads so a missing node returns nothing, which meant every run would have reported "0 guests, all fine". I caught it by diffing the processed copy against mine, then adopted the portal's names in my build step, which rewrites every reference. A check proves the result: reversing the renames gives back exactly the workflow I tested. The second template uses names in the portal's style from the start.

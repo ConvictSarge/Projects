@@ -27,6 +27,15 @@ The cluster already runs real services, so the safety model came first:
 - Every change is a saved `tofu plan` that gets reviewed before it is applied.
 - State files, real settings and inventories never enter git.
 
+```mermaid
+flowchart LR
+    T[Scoped API token] -->|only| P[One resource pool]
+    T --> S[Two storages]
+    T --> N[One network bridge]
+    T -->|read-only| H[Node]
+    T -.->|refused| O[Everything else]
+```
+
 ## Lessons
 
 - A loose version constraint pulled a provider release that was two days old. I now pin exact versions that have been out for at least two weeks and verify every download against its published checksum.

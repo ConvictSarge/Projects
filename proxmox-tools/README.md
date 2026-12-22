@@ -24,6 +24,18 @@ A backup you've never restored is a guess. The drill picks the guest proven long
 
 A real run: a 13 GB VM backup restored in 142 seconds, booted with all three network cards removed, stayed up 120 seconds while the guest agent answered, and was deleted. The whole test took 273 seconds and the real VM never stopped.
 
+```mermaid
+flowchart TD
+    P[Pick guest proven longest ago] --> R[Restore newest backup to scratch pool]
+    R --> N[Remove every NIC]
+    N --> G{Safety gate: no network and drill marker?}
+    G -->|no| X[Refuse to start, clean up]
+    G -->|yes| B[Boot the copy]
+    B --> V{Boots, stays up, agent answers?}
+    V -->|pass| OK[Record pass, delete copy]
+    V -->|fail| F[Record failure, retry next night]
+```
+
 ## Monthly report: a PDF with no PDF library
 
 The monthly report has to work on hosted n8n, where you can't install packages or run a PDF service. So one Code node writes the PDF by hand: the file structure, the cross-reference table, the standard Helvetica fonts with a width table for text fitting and wrapping, table rows that flow onto new pages, a JPEG logo embedded as-is, and page numbers added at the end. A test with 70 guests made a correct 4-page document.

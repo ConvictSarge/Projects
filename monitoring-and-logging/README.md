@@ -10,6 +10,19 @@ Monitoring for a two-node Proxmox lab and the services on it. The goal is to kno
 - **Global error workflow:** every n8n workflow points to one error handler. It deduplicates by incident, so one outage gives one alert, not hundreds.
 - **Mail watchdog:** catches mail that arrived but was never processed (see the email triage project).
 
+```mermaid
+flowchart LR
+    S[Services] --> K[Uptime Kuma]
+    C[Proxmox cluster] --> W[Proxmox watchdog]
+    H[Hosts and switch] --> L[Central syslog]
+    N[n8n workflows] --> G[Global error handler]
+    K --> A[Alerts]
+    W -->|on change only| A
+    G -->|one per incident| A
+    A --> D[Discord]
+    L --> F[(One log file per device)]
+```
+
 ## Lessons
 
 - Monitor the port a service really serves on. One of my checks pointed at a port that a firewall rule had closed to everything but two hosts, so it was moved to the service's real HTTPS port.

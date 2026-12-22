@@ -23,6 +23,16 @@ deny_unless_allowlisted "$@"      # default deny
 redact_stream                    # masks keys, tokens, paths
 ```
 
+```mermaid
+flowchart LR
+    C[Command] --> A{Allowlisted?}
+    A -->|no| R[Refused]
+    A -->|yes| X[Run over SSH]
+    X --> F[Filter output]
+    F --> M[Redact fields]
+    M --> O[Return to caller]
+```
+
 ## How it was tested
 
 - A **parity test** ran the same 33 cases against the original v3 wrapper and the portable build through a stub SSH, with **0 differences** in allow, deny, filter and redaction.
