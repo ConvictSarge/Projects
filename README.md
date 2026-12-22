@@ -44,6 +44,7 @@ Write-ups of systems I have designed, built and run. Everything here is redacted
 | [One writer, read-only replicas: keeping a knowledge base consistent](vault-sync-inventory/README.md) | One canonical writer and read-only replicas for a shared knowledge base, with the sync notes, infrastructure map and health check brought up to date. |
 | [When a hand-off fails, someone has to own it](failed-handoff-ownership/README.md) | Bounded retries, a dispatcher step and escalation for work hand-offs that used to fail silently, plus an acknowledgement deadline for returns. |
 | [Keeping test data out of real operational numbers](test-data-fencing/README.md) | Keeping test rows out of real operational counts and alerts, after a nightly figure turned out to be entirely test data. |
+| [Routing routine alerts through a classifier instead of straight to me](alert-classifier-routing/README.md) | Routing routine, non-urgent watchdog alerts through a classifier that turns them into one task and one decision item, leaving urgent paths untouched. |
 
 ## Environment
 
