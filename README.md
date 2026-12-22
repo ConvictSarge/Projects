@@ -37,6 +37,7 @@ Write-ups of systems I have designed, built and run. Everything here is redacted
 | [Fixing a knowledge-base access gate that pointed at dead paths](vault-access-governance/README.md) | After a reorganization, 9 of 11 access-control patterns pointed at paths that no longer existed. Repairing them restored reads and decision-log writes that had failed silently. |
 | [Replacing model calls with plain code where a model adds nothing](deterministic-workflows/README.md) | Classifying all 30 AI-credential workflows, then replacing model calls with deterministic code steps for jobs that have one correct answer: same output, no model call. |
 | [Recording a payment exactly once](square-payment-idempotency/README.md) | A guarded database update that records a paid invoice once and only once, with the customer-facing welcome separated onto a branch a human releases. |
+| [Making an incident log tell the truth](incident-lifecycle/README.md) | Deduplicating identical incident rows, auto-resolving the ones that clear, and triaging the stale backlog: 254 unresolved rows down to 201 without deleting evidence. |
 
 ## Environment
 
