@@ -38,6 +38,7 @@ Write-ups of systems I have designed, built and run. Everything here is redacted
 | [Replacing model calls with plain code where a model adds nothing](deterministic-workflows/README.md) | Classifying all 30 AI-credential workflows, then replacing model calls with deterministic code steps for jobs that have one correct answer: same output, no model call. |
 | [Recording a payment exactly once](square-payment-idempotency/README.md) | A guarded database update that records a paid invoice once and only once, with the customer-facing welcome separated onto a branch a human releases. |
 | [Making an incident log tell the truth](incident-lifecycle/README.md) | Deduplicating identical incident rows, auto-resolving the ones that clear, and triaging the stale backlog: 254 unresolved rows down to 201 without deleting evidence. |
+| [Proving a credential backup actually restores](n8n-key-recovery/README.md) | A restore-decrypt drill in an isolated, network-less container: restore a backup, match the key by hash, and confirm every stored credential still decrypts. |
 
 ## Environment
 
