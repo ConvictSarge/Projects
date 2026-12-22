@@ -31,6 +31,7 @@ Write-ups of systems I have designed, built and run. Everything here is redacted
 | [A narrow, audited bridge to coding-agent sessions (TEST-commissioned)](agent-bridge/README.md) | An MCP server with no shell: designated sessions only, deny lists, idempotent directives, hash-chained audit logs, a vault-jailed notes interface; 32/32, 14/14 and 20/20 tests; the final provider leg is not yet proven and not claimed |
 | [A team of scoped AI agents in n8n, isolated at the database](scoped-ai-agent-team/README.md) | Ten n8n AI agents for a small business back office, limited by per-agent database roles, safe views, who-may-ask-whom and verified orders, with the tests I ran. |
 | [ro-ssh: a read-only SSH wrapper](ro-ssh/README.md) | A wrapper that lets automation inspect a remote host through an allowlist of read-only commands, with output filtering and redaction, instead of handing it a shell. |
+| [An isolated test environment inside a production automation host](isolated-test-environment/README.md) | How I gave an automation host a separate test store, config and destination so a workflow could run end to end without touching production state. |
 
 ## Environment
 
