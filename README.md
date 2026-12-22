@@ -47,6 +47,7 @@ Write-ups of systems I have designed, built and run. Everything here is redacted
 | [Routing routine alerts through a classifier instead of straight to me](alert-classifier-routing/README.md) | Routing routine, non-urgent watchdog alerts through a classifier that turns them into one task and one decision item, leaving urgent paths untouched. |
 | [One input contract instead of five parsers](status-report-contract/README.md) | Replacing five different parsers with one canonical parser for the ID list that feeds a status-report consolidation step. |
 | [An order from the assistant can be created, but not opened, without me](order-confirmation-guard/README.md) | Verifying that a voice assistant can create a pending order but cannot open one, because opening needs an out-of-band confirmation only I can complete. |
+| [Closing the last writer that bypassed the shared publish path](legacy-writer-migration/README.md) | An estate-wide inventory that found the last workflow writing directly to a coordination log, then routed it through the shared publish path. |
 
 ## Environment
 
