@@ -25,6 +25,19 @@ I wanted to be able to give an agent a real instruction without letting a pasted
 
 An order is valid only if it is open, unexpired (24 hours), scoped to that agent and recorded from a channel that is verified as me. Orders from channels that can be spoofed, such as a phone call or text, stay pending until I tap a single-use confirmation link that expires in 30 minutes. An order never waives a hard rule, the test or live mode, or the separate approvals required for money, clients, contracts, prices and anything sent to the outside world.
 
+```mermaid
+flowchart TD
+    ME[Me] --> VA[Voice assistant]
+    VA --> BM[Business manager]
+    BM --> SP[Specialist]
+    SP -->|looks up by number| OT[(Order record)]
+    OT --> V{Open, unexpired, for this agent?}
+    V -->|no| REF[Refused]
+    V -->|yes| CH{From a verified channel?}
+    CH -->|yes| ACT[Act with own tools only]
+    CH -->|"no: call or text"| PEND[Pending until I tap a one-time link]
+```
+
 ## What I tested
 
 - **Database isolation.** The billing role could read its own views and was denied every other domain and every raw table. No agent could read the orders table.

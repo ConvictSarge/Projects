@@ -22,6 +22,18 @@ WHERE  square_invoice_id   = $1
   AND  crm_invoice_paid    = true;     -- never on an unpaid invoice
 ```
 
+```mermaid
+flowchart TD
+    E[Paid invoice seen] --> U{Already recorded?}
+    U -->|yes| N[No-op]
+    U -->|no| P{CRM invoice exists and is paid?}
+    P -->|no| N2[Nothing]
+    P -->|yes| R[Record once]
+    R --> B{Released by a person?}
+    B -->|no| S[Nothing sent]
+    B -->|yes| W[Welcome and invitation]
+```
+
 ## How it was tested
 
 - On an isolated TEST store: a paid invoice updates **once**; a second run is a **no-op**; an unpaid invoice and one with no CRM invoice do **nothing**.

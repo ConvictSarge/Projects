@@ -14,6 +14,16 @@ My notes and documents live in a vault served through a gate that checks an acce
 - Pointed the export guard at a single registry of restricted artifacts instead of scattered lists.
 - Later: the status dashboard was changed to read the master status register **directly** on each refresh, with a short cache, instead of an obsolete derived file - and to report read/parse failures instead of showing stale cards.
 
+```mermaid
+flowchart LR
+    A[Agent or tool] --> G{Vault gate: path pattern resolves?}
+    G -->|yes| P[Read or scoped write]
+    G -->|no| D[Denied]
+    P --> V[(Vault)]
+    DB[Status dashboard] -->|reads directly, short cache| REG[(Status register)]
+    DB -.->|read fails| E[Shows the error, not old cards]
+```
+
 ## How it was tested
 
 - Every access-control pattern checked to resolve.

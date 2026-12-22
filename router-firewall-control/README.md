@@ -29,6 +29,14 @@ usage: control.sh {block|unblock|status} {allowlist|device-a|device-b|tv|vlan|al
 5. **One writer at a time.** A `flock` on a lock file (10 second wait, then an error exit) prevents overlapping runs from interleaving rule changes.
 6. **Independent controls.** Per-device blocks are deliberately not removed by a global or allowlist block, so they behave as separate manual overrides.
 
+```mermaid
+flowchart TB
+    J["1. Router's mark-saving jump (exactly one copy)"] --> A["2. Allowlist ACCEPT"]
+    A --> V["3. VLAN-wide DROP, new connections only"]
+    V --> R["Router's own rules, never modified"]
+    X[Sessions already open] -.->|conntrack -D| Z[Ended immediately]
+```
+
 ## Example (simplified, sanitized)
 
 ```bash
