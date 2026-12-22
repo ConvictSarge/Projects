@@ -33,6 +33,7 @@ Write-ups of systems I have designed, built and run. Everything here is redacted
 | [ro-ssh: a read-only SSH wrapper](ro-ssh/README.md) | A wrapper that lets automation inspect a remote host through an allowlist of read-only commands, with output filtering and redaction, instead of handing it a shell. |
 | [An isolated test environment inside a production automation host](isolated-test-environment/README.md) | How I gave an automation host a separate test store, config and destination so a workflow could run end to end without touching production state. |
 | [Making two hosts enforce the same agent permissions](agent-permission-parity/README.md) | Permission drift between two machines measured with a fixed case runner, then closed with stricter-or-equal policy and a rollback on each host: 61 of 70 to 70 of 70. |
+| [Taking alert credentials out of every sender](alert-route-hardening/README.md) | Consolidating dozens of copies of an alert credential into one reverse-proxy front door with an allowlist, repointing 39 active senders in a staged cutover. |
 
 ## Environment
 
