@@ -57,6 +57,15 @@ Write-ups of systems I have designed, built and run. Everything here is redacted
 | [Catching tests that pass for the wrong reason](catching-false-passes/README.md) | A mocked path replaced by a real one, permission drills where a denial is the pass, and an evidence review rebuilt to fail closed: 39 of 39 assertions. |
 | [Backup and configuration hygiene](backup-config-hygiene/README.md) | Every workflow export parsed, stale task definitions cleaned, 354 duplicate copies archived, and missing records restored and hash-verified. |
 | [The Discord command center](discord-command-center/README.md) | Running automation from Discord: commands tied to an identity registry, one message and thread per request, approvals with buttons, and a hard rule that a chat reply can never approve money, contracts or production. |
+| [Scoped Gateway for a Secondary AI Integration](scoped-ai-integration-gateway/README.md) | Verifying a scoped, read-only integration gateway without adding another actor with production authority. |
+| [Evidence Pointers Instead of Narrative Claims](evidence-pointers-over-narrative/README.md) | Giving an independent reviewer stable, checkable references instead of asking them to trust a completion report. |
+| [Routing Engineering Status to Its Owner Instead of the Human](status-routing-not-escalation/README.md) | Routing routine engineering status to the responsible subsystem while preserving genuine owner decisions. |
+| [Cutting Over a Remote Ops Dashboard Without a Big-Bang Risk](ops-dashboard-safe-cutover/README.md) | Bringing an operations dashboard live through existing authenticated control paths. |
+| [Locking Down Publicly-Reachable Automation Webhooks](public-webhook-allowlisting/README.md) | Restricting public automation hooks and verifying the boundary from allowed and unlisted hosts. |
+| [A Fail-Closed, Multi-Agent Consensus Mechanism](fail-closed-consensus-mechanism/README.md) | Deploying a three-agent quorum mechanism that defaults to inaction when agreement is missing. |
+| [Truthful Status Rollups When the Roster Changes](truthful-status-rollups/README.md) | Distinguishing missing status inputs from a genuine zero-blocker result. |
+| [A Deterministic, Fail-Closed Defense for a Public Contact Form](deterministic-contact-form-defense/README.md) | Testing layered form defenses with concurrent requests and a single-use challenge token. |
+| [Vetting Third-Party Repositories Before Giving an Agent New Capabilities](vetting-third-party-agent-skills/README.md) | Evaluating repository licensing and independently testing fresh implementations before deployment. |
 
 ## Environment
 
